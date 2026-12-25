@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Google Magyarország – hírek, információk és újdonságok a Google világából magyarul.">
+  <meta name="theme-color" content="#0b1026">
+  <title>Google Magyarország</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1026;
+      --panel: rgba(255, 255, 255, 0.08);
+      --panel-border: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --blue: #4285f4;
+      --red: #ea4335;
+      --yellow: #fbbc05;
+      --green: #34a853;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(66, 133, 244, 0.35), transparent 34rem),
+        radial-gradient(circle at top right, rgba(52, 168, 83, 0.22), transparent 30rem),
+        linear-gradient(180deg, #111936 0%, var(--bg) 58%, #070b1a 100%);
+      overflow-x: hidden;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .menu-button {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 20;
+      width: 58px;
+      height: 58px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .menu-button:hover,
+    .menu-button:focus-visible {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+      outline: 3px solid rgba(66, 133, 244, 0.45);
+      outline-offset: 3px;
+    }
+
+    .google-g {
+      background: linear-gradient(90deg, var(--blue) 0 28%, var(--red) 28% 52%, var(--yellow) 52% 76%, var(--green) 76% 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .side-menu {
+      position: fixed;
+      top: 88px;
+      left: 18px;
+      z-index: 19;
+      width: min(300px, calc(100vw - 36px));
+      padding: 14px;
+      border: 1px solid var(--panel-border);
+      border-radius: 24px;
+      background: rgba(10, 15, 36, 0.94);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-12px) scale(0.98);
+      transform-origin: top left;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .side-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .side-menu h2 {
+      margin: 4px 8px 12px;
+      font-size: 1rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .side-menu a {
+      display: block;
+      padding: 13px 14px;
+      border-radius: 15px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .side-menu a:hover,
+    .side-menu a:focus-visible {
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .maintenance {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      justify-content: center;
+      max-width: 760px;
+      margin: 0 auto 34px;
+      padding: 12px 16px;
+      border: 1px solid rgba(251, 188, 5, 0.45);
+      border-radius: 999px;
+      background: rgba(251, 188, 5, 0.12);
+      color: #fff7d6;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .maintenance strong { color: var(--yellow); }
+
+    header {
+      text-align: center;
+      padding: 34px 12px 42px;
+    }
+
+    .logo {
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 5.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .logo .blue { color: var(--blue); }
+    .logo .red { color: var(--red); }
+    .logo .yellow { color: var(--yellow); }
+    .logo .green { color: var(--green); }
+
+    .subtitle {
+      max-width: 720px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      line-height: 1.65;
+    }
+
+    section {
+      scroll-margin-top: 96px;
+      margin-top: 54px;
+    }
+
+    section > h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.55rem, 4vw, 2.15rem);
+    }
+
+    .section-intro {
+      max-width: 760px;
+      margin: -6px 0 22px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: minmax(0, 760px);
+      gap: 18px;
+    }
+
+    .card,
+    .panel {
+      border: 1px solid var(--panel-border);
+      border-radius: 24px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .card {
+      position: relative;
+      min-height: 250px;
+      padding: 24px 24px 78px;
+    }
+
+    .info-button {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--blue);
+      color: white;
+      padding: 11px 18px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .info-button:hover,
+    .info-button:focus-visible {
+      background: #2f6fd6;
+      outline: 3px solid rgba(66, 133, 244, 0.4);
+      outline-offset: 3px;
+    }
+
+    .article-dialog {
+      width: min(820px, calc(100vw - 28px));
+      max-height: calc(100vh - 36px);
+      border: 1px solid var(--panel-border);
+      border-radius: 26px;
+      background: #10172f;
+      color: var(--text);
+      padding: 0;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+    }
+
+    .article-dialog::backdrop {
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(5px);
+    }
+
+    .article-content {
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      padding: clamp(24px, 5vw, 46px);
+      line-height: 1.75;
+    }
+
+    .article-content h2 {
+      margin: 0 54px 8px 0;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.15;
+    }
+
+    .article-content h3 {
+      margin: 34px 0 12px;
+      font-size: 1.35rem;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .article-content p { color: var(--muted); }
+    .article-content .article-date { margin-top: 0; }
+    .article-content ul { padding-left: 1.35rem; color: var(--muted); }
+    .article-content li { margin: 8px 0; }
+    .article-content .highlight {
+      background: #facc15;
+      color: #111827;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .article-content .center { text-align: center; }
+
+    .dialog-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--panel-border);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .panel { padding: 26px; }
+    .panel p { color: var(--muted); line-height: 1.7; }
+    .panel p:first-child { margin-top: 0; }
+    .panel p:last-child { margin-bottom: 0; }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 5px 10px;
+      background: rgba(66, 133, 244, 0.2);
+      color: #bfdbfe;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-list li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--panel-border);
+    }
+
+    .contact-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .contact-list strong { min-width: 110px; }
+    .contact-list a { color: #93c5fd; overflow-wrap: anywhere; }
+    .coming-soon { color: var(--muted); }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--panel-border);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      padding: 13px 14px;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 3px solid rgba(66, 133, 244, 0.4);
+      border-color: var(--blue);
+    }
+
+    .submit-button {
+      justify-self: start;
+      border: 0;
+      border-radius: 999px;
+      background: var(--blue);
+      color: white;
+      padding: 13px 22px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .submit-button:hover,
+    .submit-button:focus-visible {
+      background: #2f6fd6;
+      outline: 3px solid rgba(66, 133, 244, 0.4);
+      outline-offset: 3px;
+    }
+
+    .form-note {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.94rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 34px;
+    }
+
+    .tag {
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 7px 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 54px;
+      padding-top: 24px;
+      border-top: 1px solid var(--panel-border);
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 820px) {
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .maintenance { border-radius: 20px; }
+      header { padding-top: 58px; }
+      .menu-button {
+        width: 52px;
+        height: 52px;
+        top: 14px;
+        left: 14px;
+      }
+      .side-menu {
+        top: 78px;
+        left: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #snow { display: none; }
+      .side-menu,
+      .menu-button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <button
+    class="menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="Menü megnyitása"
+    aria-controls="sideMenu"
+    aria-expanded="false"
+  >
+    <span class="google-g" aria-hidden="true">G</span>
+  </button>
+
+  <nav class="side-menu" id="sideMenu" aria-label="Főmenü">
+    <h2>Menü</h2>
+    <a href="#informacio">Információ</a>
+    <a href="#rolunk">Rólunk</a>
+    <a href="#elerhetosegek">Elérhetőségek</a>
+    <a href="#ugyfelszolgalat">Ügyfélszolgálat</a>
+  </nav>
+
+  <div class="page">
+    <div class="maintenance" role="status">
+      <strong>Fejlesztés alatt</strong>
+      <span>Az oldal folyamatosan bővül és frissül.</span>
+    </div>
+
+    <header>
+      <h1 class="logo" aria-label="Google Magyarország">
+        <span class="blue">G</span><span class="red">o</span><span class="yellow">o</span><span class="blue">g</span><span class="green">l</span><span class="red">e</span>
+        Magyarország
+      </h1>
+      <p class="subtitle">
+        Hírek, információk és újdonságok a Google világából magyarul –
+        egyszerűen, gyorsan és érthetően.
+      </p>
+    </header>
+
+    <main>
+      <section id="informacio" aria-labelledby="informacio-title">
+        <h2 id="informacio-title">Információ</h2>
+        <p class="section-intro">A legfrissebb bejegyzések és érdekességek egy helyen.</p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="meta">
+              <time datetime="2026-12-25">2026.12.25</time>
+              <span class="badge">Blog</span>
+            </div>
+            <h3>GoogleHungaryinfo</h3>
+            <p>
+              Kedves látogató! Köszönjük, hogy megnézted ezt a blogot is.
+              Ebben a blogban arról szeretnénk veletek beszélni, hogy mi volt,
+              és mi lesz a jövőben. Rendszerünk átalakul, de újabb frissítésekkel
+              várunk majd titeket!
+            </p>
+            <button class="info-button" id="openArticle" type="button">Információ</button>
+          </article>
+        </div>
+
+        <dialog class="article-dialog" id="articleDialog" aria-labelledby="articleTitle">
+          <div class="article-content">
+            <button class="dialog-close" id="closeArticle" type="button" aria-label="Bezárás">×</button>
+            <h2 id="articleTitle">GoogleHungaryinfo</h2>
+            <p class="article-date"><time datetime="2026-12-25">2026. december 25.</time></p>
+
+            <p>Kedves látogató!</p>
+            <p>Köszönjük, hogy megnézted ezt a blogot is.</p>
+            <p>Ebben a blogban arról szeretnénk veletek beszélni, hogy mi volt, és mi lesz a jövőben.</p>
+            <p>Hihetetlenül sokan kerestétek fel a blogokat és TikTok-profilunkat, amiért nagyon hálásak vagyunk!</p>
+            <p>Megtisztelő, hogy ennyien érdekel benneteket, milyen frissítések jönnek a mai világban.</p>
+            <p>Eszméletlenül sok infót tudhattatok meg az eddigi blogokból. És fogtok is!</p>
+            <p>Kicsit másképp...</p>
+            <p>Tapasztalhattátok nálunk a rendszerhibát, valamint a karbantartási problémát. Jövőre tekintve az oldalunkat nem sikerül rendbe hozni sajnos 😔.</p>
+            <p>Erre tekintve nem szeretnénk abbahagyni a munkát. Sokat jelentettetek nekünk!</p>
+            <p>Valószínűleg kicsit hosszabb ideig <span class="highlight">rendszerünk átalakul!</span></p>
+
+            <h3>RENDSZERÜNK ÁTALAKUL</h3>
+            <p>A problémákra tekintve sokkal fejlettebb, okosabb tudással fogunk visszatérni! Ne csüggedjen senki! Élvezzétek az ünnepeket, addig mi dolgozunk! 😉</p>
+            <p>Minden infót megtalálsz a TikTok-oldalunkon!</p>
+            <p>Újabb és újabb frissítésekkel várunk majd titeket!</p>
+            <p>Viszontlátásra!</p>
+
+            <p class="center"><strong>2.2V</strong></p>
+            <p class="center"><strong>INTELLIGENS VERSION 2.2</strong><br>érkezik: 2027.01.01</p>
+
+            <p>Mit rejteget számunkra a legújabb frissítés?</p>
+            <ul>
+              <li>Kifejlett, intelligens URL-weboldalt ✅</li>
+              <li>Fejlett technológia ✅</li>
+              <li>Friss információk ✅</li>
+              <li>Nincs fizetés (ingyenes ✅), nincs reklám ❌</li>
+              <li>Hetente frissülő frissítések ✅</li>
+              <li>Megújuló profil, súgó, ügyfélszolgálat ✅</li>
+              <li>Mindig aktív ügyfélélmény ✅</li>
+              <li>Megtalálhatók vagyunk több oldalon is ✅</li>
+            </ul>
+
+            <p class="center">Mert ez a GOOGLEHUNGARYINFO csapata 🙌<br>Várunk titeket sok szeretettel 🌍</p>
+          </div>
+        </dialog>
+      </section>
+
+      <section id="rolunk" aria-labelledby="rolunk-title">
+        <h2 id="rolunk-title">Rólunk</h2>
+        <div class="panel">
+          <p><strong>Kedves Látogatók!</strong></p>
+          <p>
+            Folyamatosan frissülő oldalunk segít nektek abban, hogy
+            megtalálható legyen számotokra a Google legújabb frissítései!
+          </p>
+        </div>
+      </section>
+
+      <section id="elerhetosegek" aria-labelledby="elerhetosegek-title">
+        <h2 id="elerhetosegek-title">Elérhetőségek</h2>
+        <div class="panel">
+          <ul class="contact-list">
+            <li>
+              <strong>Blog</strong>
+              <a href="https://googlehungaryinfo.blogspot.com" target="_blank" rel="noopener noreferrer">
+                GoogleHungaryinfo.blogspot.com
+              </a>
+            </li>
+            <li>
+              <strong>TikTok</strong>
+              <a href="https://www.tiktok.com/@googlehungary" target="_blank" rel="noopener noreferrer">
+                tiktok.com/@googlehungary
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="ugyfelszolgalat" aria-labelledby="ugyfelszolgalat-title">
+        <h2 id="ugyfelszolgalat-title">Ügyfélszolgálat</h2>
+        <p class="section-intro">
+          Kérdésed, észrevételed vagy panaszod van? Írd meg nekünk az alábbi űrlapon.
+        </p>
+
+        <div class="panel">
+          <form id="supportForm">
+            <label>
+              Neved
+              <input name="name" type="text" autocomplete="name" required>
+            </label>
+
+            <label>
+              E-mail címed
+              <input name="email" type="email" autocomplete="email" required>
+            </label>
+
+            <label>
+              Tárgy
+              <input name="subject" type="text" required>
+            </label>
+
+            <label>
+              Üzeneted / panaszod
+              <textarea name="message" required></textarea>
+            </label>
+
+            <button class="submit-button" type="submit">Üzenet küldése</button>
+            <p class="form-note" id="formNote">
+              Az űrlap beküldési címe hamarosan beállításra kerül.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>Google Magyarország</div>
+      <div>Az oldal jelenleg fejlesztés alatt áll.</div>
+      <div>Független információs oldal, nem a Google hivatalos oldala.</div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const menuButton = document.getElementById('menuButton');
+      const sideMenu = document.getElementById('sideMenu');
+
+      function setMenu(open) {
+        sideMenu.classList.toggle('open', open);
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Menü bezárása' : 'Menü megnyitása');
+      }
+
+      menuButton.addEventListener('click', () => {
+        setMenu(!sideMenu.classList.contains('open'));
+      });
+
+      sideMenu.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setMenu(false);
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!sideMenu.classList.contains('open')) return;
+        if (sideMenu.contains(event.target) || menuButton.contains(event.target)) return;
+        setMenu(false);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenu(false);
+      });
+
+      const articleDialog = document.getElementById('articleDialog');
+      const openArticle = document.getElementById('openArticle');
+      const closeArticle = document.getElementById('closeArticle');
+
+      openArticle.addEventListener('click', () => {
+        if (typeof articleDialog.showModal === 'function') articleDialog.showModal();
+        else articleDialog.setAttribute('open', '');
+      });
+
+      closeArticle.addEventListener('click', () => articleDialog.close());
+
+      articleDialog.addEventListener('click', (event) => {
+        const rect = articleDialog.getBoundingClientRect();
+        const clickedOutside =
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom;
+        if (clickedOutside) articleDialog.close();
+      });
+
+      const supportForm = document.getElementById('supportForm');
+      const formNote = document.getElementById('formNote');
+      supportForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        formNote.textContent = 'Köszönjük! Az űrlap beküldési címe még beállítás alatt áll, ezért az üzenet egyelőre nem került elküldésre.';
+      });
+
+      const canvas = document.getElementById('snow');
+      const context = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let flakes = [];
+      let width = 0;
+      let height = 0;
+      let animationFrame = null;
+
+      function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * ratio);
+        canvas.height = Math.floor(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        const count = Math.min(170, Math.max(70, Math.floor(width / 8)));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: 0.8 + Math.random() * 2.6,
+          speed: 0.35 + Math.random() * 1.15,
+          drift: -0.35 + Math.random() * 0.7,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function draw(time) {
+        context.clearRect(0, 0, width, height);
+        context.fillStyle = 'rgba(255, 255, 255, 0.88)';
+
+        for (const flake of flakes) {
+          flake.y += flake.speed;
+          flake.x += flake.drift + Math.sin(time / 900 + flake.phase) * 0.18;
+
+          if (flake.y > height + 5) {
+            flake.y = -5;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x < -5) flake.x = width + 5;
+          if (flake.x > width + 5) flake.x = -5;
+
+          context.beginPath();
+          context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          context.fill();
+        }
+
+        animationFrame = window.requestAnimationFrame(draw);
+      }
+
+      function start() {
+        if (reducedMotion.matches || animationFrame !== null) return;
+        resize();
+        animationFrame = window.requestAnimationFrame(draw);
+      }
+
+      function stop() {
+        if (animationFrame !== null) {
+          window.cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+        context.clearRect(0, 0, width, height);
+      }
+
+      window.addEventListener('resize', resize);
+      reducedMotion.addEventListener?.('change', () => {
+        if (reducedMotion.matches) stop();
+        else start();
+      });
+
+      start();
+    })();
+  </script>
+</body>
+</html>
