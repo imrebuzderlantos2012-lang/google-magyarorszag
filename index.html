@@ -299,6 +299,33 @@
       cursor: pointer;
     }
 
+    .article-content h4 {
+      margin: 30px 0 10px;
+      font-size: 1.15rem;
+    }
+    .article-image {
+      display: block;
+      width: min(220px, 70%);
+      margin: 18px auto;
+      border-radius: 28px;
+    }
+    .milestone {
+      margin: 22px 0;
+      padding: 18px;
+      border: 1px solid rgba(251, 188, 5, 0.5);
+      border-radius: 18px;
+      background: rgba(251, 188, 5, 0.12);
+      text-align: center;
+    }
+    .milestone strong { color: var(--yellow); font-size: 1.15rem; }
+    .tech-corner {
+      margin-top: 34px;
+      padding: 20px;
+      border: 1px solid rgba(66, 133, 244, 0.45);
+      border-radius: 18px;
+      background: rgba(66, 133, 244, 0.1);
+    }
+
     .panel { padding: 26px; }
     .panel p { color: var(--muted); line-height: 1.7; }
     .panel p:first-child { margin-top: 0; }
@@ -493,11 +520,6 @@
   </nav>
 
   <div class="page">
-    <div class="maintenance" role="status">
-      <strong>Fejlesztés alatt</strong>
-      <span>Az oldal folyamatosan bővül és frissül.</span>
-    </div>
-
     <header>
       <h1 class="logo" aria-label="Google Magyarország">
         <span class="blue">G</span><span class="red">o</span><span class="yellow">o</span><span class="blue">g</span><span class="green">l</span><span class="red">e</span>
@@ -517,6 +539,20 @@
         <div class="cards">
           <article class="card">
             <div class="meta">
+              <time datetime="2026-12-27">2026.12.27</time>
+              <span class="badge">Blog</span>
+            </div>
+            <h3>Google 2027 frissítései</h3>
+            <p>
+              Nest app kivezetése, Google Assistant búcsúja, Gemini for Home,
+              Google Home Premium és a Gems → Skills átállás: összegyűjtöttük
+              a Google 2027-es legfontosabb változásait.
+            </p>
+            <button class="info-button" type="button" data-open-dialog="articleDialog2027">Információ</button>
+          </article>
+
+          <article class="card">
+            <div class="meta">
               <time datetime="2026-12-25">2026.12.25</time>
               <span class="badge">Blog</span>
             </div>
@@ -527,13 +563,50 @@
               és mi lesz a jövőben. Rendszerünk átalakul, de újabb frissítésekkel
               várunk majd titeket!
             </p>
-            <button class="info-button" id="openArticle" type="button">Információ</button>
+            <button class="info-button" type="button" data-open-dialog="articleDialog">Információ</button>
           </article>
         </div>
 
+        <dialog class="article-dialog" id="articleDialog2027" aria-labelledby="article2027Title">
+          <div class="article-content">
+            <button class="dialog-close" type="button" data-close-dialog aria-label="Bezárás">×</button>
+            <h2 id="article2027Title">Google 2027 frissítései</h2>
+            <p class="article-date"><time datetime="2026-12-27">2026. december 27.</time></p>
+
+            <h3>1. Nest app kivezetése — 2027. január 25.</h3>
+            <img class="article-image" src="https://play-lh.googleusercontent.com/Nw2hxsKlDUCvlN6D9kpXm4p-n-crjfeYrIAwZAAza8x-IWBSRE3G0c4CGwV00kbnAqMjv_alXCEy_mWq2SjjRg=s0-br30" alt="Nest alkalmazás ikonja" loading="lazy">
+            <p>A régi Nest alkalmazás hivatalos nyugdíjazása várható, az okosotthon-kezelés fókuszát egyetlen központi felületre, a Google Home appra terelik át. Ha valaki korábban manuálisan mentett klipeket vagy archívumot tartott a home.nest.com felületen, azt érdemes még az átállás előtt lementeni. A régi eszközök támogatása és a pontos regionális kifutás típusonként eltérhet, ezért ezt alkalmazásszintű átállásként írjuk le.</p>
+
+            <h3>2. Google Assistant kivezetése otthoni eszközökön — 2027. augusztus 2.</h3>
+            <p><strong>Mi történik?</strong> A hangszórókon és okoskijelzőkön a klasszikus Google Assistant megszűnik, a helyét a Gemini for Home veszi át.</p>
+            <p><strong>Mitől más a felhasználónak?</strong> Nem csak merev parancsokat ért, hanem összefüggő párbeszédben marad, tolerálja a megszakítást és az önkorrekciót, és természetesebb hangon reagál.</p>
+            <div class="milestone">
+              <strong>Visszaszámlálás / Mérföldkő</strong><br>
+              2027. augusztus 2. — Google Assistant búcsúzik az otthoni eszközökön, érkezik a Gemini for Home.
+            </div>
+
+            <h3>3. Google Home Premium &amp; egységes okosotthon-élmény</h3>
+            <p><strong>Mi történik?</strong> A korábbi Nest Aware (1st Gen) logika helyett a Google Home Premium irányba rendezik át az előfizetéses funkciókat.</p>
+            <p><strong>Mitől más a felhasználónak?</strong> Egységesebb felület, gyorsabb esemény- és idővonal-kezelés, valamint több eszközosztályon (telefon, okoskijelző, TV, web, widgetek) átívelő vezérlés.</p>
+            <p><strong>Fontos:</strong> a Gemini for Home nem ad automatikusan mindent ingyen — a mélyebb előzmény- és kamerafunkciók csomagfüggők maradhatnak.</p>
+
+            <h3>4. Gemini: Gems → Skills átállás (2027. március / június)</h3>
+            <p><strong>Mi történik?</strong> A személyes fiókoknál elindult átállás után a Workspace Business körben 2027 márciusában, az Education fiókoknál pedig 2027 júniusában jön a folytatás.</p>
+            <p><strong>Mitől más a felhasználónak?</strong> A Skills lényege, hogy a speciális utasításokat és tudásfájlokat nem kell mindig ömlesztve cipelni, hanem az adott feladathoz igazítva, igény szerint töltődnek be.</p>
+            <p>Jó példa arra, hogy a Gemini nem csak „egy chatablak”, hanem moduláris munkakörnyezetté alakul, akár tanuláshoz, akár tartalomgyártáshoz.</p>
+
+            <div class="tech-corner">
+              <h3>Készítőknek / Technikai sarok</h3>
+              <h4>Kereső &amp; AI Mode + fejlesztői/API-s váltások (2027. január 1-től)</h4>
+              <p><strong>Mi történik?</strong> A Google Keresésben az AI-alapú válaszok és az AI Mode tovább erősödnek, a fejlesztői oldalon pedig dátumozott váltások (például a Gemini API-nál a 2027. január 1-től érvényes díjszabási sávok) rendezik át a kereteket.</p>
+              <p><strong>Mitől más a felhasználónak?</strong> A tartalomkészítőknek az a nyerő, ha a cikkekben van egy rövid, egyértelmű összefoglaló, nem csak hangzatos cím.</p>
+            </div>
+          </div>
+        </dialog>
+
         <dialog class="article-dialog" id="articleDialog" aria-labelledby="articleTitle">
           <div class="article-content">
-            <button class="dialog-close" id="closeArticle" type="button" aria-label="Bezárás">×</button>
+            <button class="dialog-close" type="button" data-close-dialog aria-label="Bezárás">×</button>
             <h2 id="articleTitle">GoogleHungaryinfo</h2>
             <p class="article-date"><time datetime="2026-12-25">2026. december 25.</time></p>
 
@@ -612,40 +685,28 @@
         </p>
 
         <div class="panel">
-          <form id="supportForm">
-            <label>
-              Neved
-              <input name="name" type="text" autocomplete="name" required>
-            </label>
-
-            <label>
-              E-mail címed
-              <input name="email" type="email" autocomplete="email" required>
-            </label>
-
-            <label>
-              Tárgy
-              <input name="subject" type="text" required>
-            </label>
-
-            <label>
-              Üzeneted / panaszod
-              <textarea name="message" required></textarea>
-            </label>
-
-            <button class="submit-button" type="submit">Üzenet küldése</button>
-            <p class="form-note" id="formNote">
-              Az űrlap beküldési címe hamarosan beállításra kerül.
-            </p>
-          </form>
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLScu86WigUsB4gwNv-G-kMIrtkrTzmJi9sDDlcvKCERz4RzMMA/viewform?embedded=true"
+            title="Google Magyarország ügyfélszolgálati űrlap"
+            width="100%"
+            height="900"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            loading="lazy"
+            style="border:0;border-radius:18px;background:#fff;"
+          >Betöltés…</iframe>
+          <p class="form-note">
+            Az üzenetedet megkapjuk, és szükség esetén e-mailben válaszolunk.
+          </p>
         </div>
       </section>
     </main>
 
     <footer>
       <div>Google Magyarország</div>
-      <div>Az oldal jelenleg fejlesztés alatt áll.</div>
       <div>Független információs oldal, nem a Google hivatalos oldala.</div>
+      <div>2.2V</div>
     </footer>
   </div>
 
@@ -678,32 +739,26 @@
         if (event.key === 'Escape') setMenu(false);
       });
 
-      const articleDialog = document.getElementById('articleDialog');
-      const openArticle = document.getElementById('openArticle');
-      const closeArticle = document.getElementById('closeArticle');
-
-      openArticle.addEventListener('click', () => {
-        if (typeof articleDialog.showModal === 'function') articleDialog.showModal();
-        else articleDialog.setAttribute('open', '');
+      document.querySelectorAll('[data-open-dialog]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const dialog = document.getElementById(button.dataset.openDialog);
+          if (!dialog) return;
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+          else dialog.setAttribute('open', '');
+        });
       });
 
-      closeArticle.addEventListener('click', () => articleDialog.close());
-
-      articleDialog.addEventListener('click', (event) => {
-        const rect = articleDialog.getBoundingClientRect();
-        const clickedOutside =
-          event.clientX < rect.left ||
-          event.clientX > rect.right ||
-          event.clientY < rect.top ||
-          event.clientY > rect.bottom;
-        if (clickedOutside) articleDialog.close();
-      });
-
-      const supportForm = document.getElementById('supportForm');
-      const formNote = document.getElementById('formNote');
-      supportForm.addEventListener('submit', (event) => {
-        event.preventDefault();
-        formNote.textContent = 'Köszönjük! Az űrlap beküldési címe még beállítás alatt áll, ezért az üzenet egyelőre nem került elküldésre.';
+      document.querySelectorAll('.article-dialog').forEach((dialog) => {
+        dialog.querySelector('[data-close-dialog]')?.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (event) => {
+          const rect = dialog.getBoundingClientRect();
+          const clickedOutside =
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom;
+          if (clickedOutside) dialog.close();
+        });
       });
 
       const canvas = document.getElementById('snow');
