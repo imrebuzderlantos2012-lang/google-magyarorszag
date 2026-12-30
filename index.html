@@ -489,50 +489,6 @@
       }
     }
 
-    .gift-button {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 60;
-      width: 76px;
-      height: 76px;
-      border: 0;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #fff, #ffe9a8);
-      box-shadow: 0 12px 32px rgba(0,0,0,.35);
-      font-size: 42px;
-      cursor: pointer;
-      animation: gift-bounce 1.6s ease-in-out infinite;
-    }
-    @keyframes gift-bounce {
-      0%,100% { transform: translateY(0) rotate(-4deg); }
-      50% { transform: translateY(-12px) rotate(4deg); }
-    }
-    .gift-dialog {
-      border: 0;
-      border-radius: 24px;
-      padding: 0;
-      width: min(92vw, 620px);
-      max-height: 92vh;
-      overflow: auto;
-      background: #fff;
-      color: #202124;
-      box-shadow: 0 24px 70px rgba(0,0,0,.45);
-    }
-    .gift-dialog::backdrop { background: rgba(3,18,38,.72); }
-    .gift-content { padding: 28px; text-align: center; }
-    .gift-content h2 { margin: 0 0 14px; font-size: clamp(30px,7vw,46px); letter-spacing: .04em; }
-    .gift-content p { line-height: 1.55; font-size: 18px; }
-    .gift-date { font-weight: 700; color: #1a73e8; }
-    .gift-logos { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 18px 0; }
-    .gift-logo { padding: 10px 16px; border-radius: 999px; font-weight: 800; color: #fff; }
-    .logo-foodora { background: #d70f64; }
-    .logo-spar { background: #007a33; }
-    .logo-metro { background: #003da5; }
-    .logo-google { background: #fff; color: #202124; border: 2px solid #dadce0; }
-    .gift-form { width: 100%; height: 520px; border: 0; border-radius: 16px; background: #f8f9fa; }
-    .gift-close { margin-top: 14px; border: 0; border-radius: 999px; padding: 12px 24px; background: #202124; color: #fff; font-weight: 700; cursor: pointer; }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       #snow { display: none; }
@@ -554,28 +510,7 @@
   >
     <span class="google-g" aria-hidden="true">G</span>
   </button>
-
-  <button class="gift-button" id="giftButton" type="button" aria-label="Nyereményjáték megnyitása">🎁</button>
-
-  <dialog class="gift-dialog" id="giftDialog" aria-labelledby="giftTitle">
-    <div class="gift-content">
-      <h2 id="giftTitle">NYEREMÉNYJÁTÉK</h2>
-      <p><strong>Kedves látogató!</strong></p>
-      <p>Érdekelnek a Google információi? Részletesebben hallgatnál rólunk? Ezzel most <strong>VISSZAÉLHETSZ!!</strong></p>
-      <p>Jelentkezz sorsolásunkra, ahol írd be Gmail címed, neved, és <strong>NYERJ TÖBB KUPONT!</strong></p>
-      <p class="gift-date">Sorsolás időpontja: 2026.12.27.–2027.01.01.</p>
-      <div class="gift-logos" aria-label="Kuponok">
-        <span class="gift-logo logo-foodora">foodora</span>
-        <span class="gift-logo logo-spar">SPAR</span>
-        <span class="gift-logo logo-metro">METRÓ</span>
-        <span class="gift-logo logo-google">Google</span>
-      </div>
-      <iframe class="gift-form" src="https://docs.google.com/forms/d/e/1FAIpQLSdQRnMeO1iD2N81NxP_ZIj-hkAGm6gB1UIjn_leTJoRC7EkZw/viewform?embedded=true" title="Google Magyarország nyereményjáték jelentkezés" loading="lazy"></iframe>
-      <button class="gift-close" id="giftClose" type="button">Bezárás</button>
-    </div>
-  </dialog>
-
-  <nav class="side-menu" id="sideMenu" aria-label="Főmenü">
+<nav class="side-menu" id="sideMenu" aria-label="Főmenü">
     <h2>Menü</h2>
     <a href="#informacio">Információ</a>
     <a href="#rolunk">Rólunk</a>
@@ -823,17 +758,6 @@
             event.clientY > rect.bottom;
           if (clickedOutside) dialog.close();
         });
-      });
-
-      const giftButton = document.getElementById('giftButton');
-      const giftDialog = document.getElementById('giftDialog');
-      const giftClose = document.getElementById('giftClose');
-      giftButton?.addEventListener('click', () => giftDialog.showModal());
-      giftClose?.addEventListener('click', () => giftDialog.close());
-      giftDialog?.addEventListener('click', (event) => {
-        const rect = giftDialog.getBoundingClientRect();
-        const clickedOutside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-        if (clickedOutside) giftDialog.close();
       });
 
       const canvas = document.getElementById('snow');
